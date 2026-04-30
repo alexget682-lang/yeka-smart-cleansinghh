@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="am">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>የየካ ፅዳት | Official Pink V9.5 Pro</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.1/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.1/firebase-firestore-compat.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        :root { --p: #ff1082; --b: #000; }
+        body { background: #000; color: #fff; font-family: 'Segoe UI', sans-serif; }
+        .p-n { color: var(--p); text-shadow: 0 0 10px var(--p); }
+        .b-r { border: 2px solid var(--p); border-radius: 20px; padding: 15px; background: rgba(30,0,15,0.7); box-shadow: 0 0 20px rgba(255,16,130,0.1); margin-bottom: 15px; }
+        .ico-f { width: 100px; height: 100px; border-radius: 30px; background: var(--p); display: flex; align-items: center; justify-content: center; margin: 20px auto; box-shadow: 0 0 30px var(--p); }
+        .b-b { background: var(--p); color: #fff; font-weight: 900; border-radius: 12px; padding: 12px 25px; transition: 0.3s; text-transform: uppercase; }
+        .in-f { width: 100%; padding: 14px; background: rgba(255,255,255,0.05); border: 1px solid var(--p); border-radius: 12px; color: #fff; outline: none; }
+        .q-b { width: 100%; height: 100px; border-radius: 20px; border: 1px solid #333; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; background: rgba(20,0,10,0.5); cursor: pointer; }
+        .q-b:active { background: var(--p); color: #000; }
+        .hidden { display: none; }
+        #img-preview { width: 100%; max-height: 200px; object-fit: cover; border-radius: 15px; border: 2px solid var(--p); margin-bottom: 15px; }
+    </style>
+</head>
+<body class="p-4 flex justify-center">
+
+    <div id="view-main" class="max-w-md w-full space-y-4">
+        <div class="b-r flex items-center justify-between">
+            <div class="flex items-center gap-2">
+                <i class="fas fa-recycle text-3xl p-n animate-pulse"></i>
+                <h1 class="text-lg p-n font-black">የየካ ፅዳት</h1>
+            </div>
+            <button class="border border-pink-500 rounded-lg px-4 py-1 text-[10px] text-pink-500 font-black">V9.5 PRO</button>
+        </div>
+
+        <div class="text-center">
+            <div class="ico-f"><i class="fas fa-trash-alt text-5xl text-black"></i></div>
+            <h2 class="text-3xl font-black mt-2 tracking-tighter uppercase">የየካ ፅዳት አስተዳደር</h2>
+            <p class="text-[10px] opacity-50 uppercase tracking-[4px]">Yeka Cleansing Administration</p>
+        </div>
+
+        <div class="b-r space-y-4">
+            <p class="text-center text-[10px] opacity-60 font-black uppercase tracking-widest">QR ኮድ ስካን / ፎቶ ጥቆማ</p>
+            <div class="flex gap-4">
+                <div onclick="triggerFile('camera')" class="q-b bg-[#ff1082] border-none shadow-[0_0_20px_#ff1082]">
+                    <i class="fas fa-camera text-3xl text-black"></i>
+                    <span class="text-[10px] text-black font-black uppercase">ካሜራ</span>
+                </div>
+                <div onclick="triggerFile('gallery')" class="q-b border-pink-500 border-2">
+                    <i class="fas fa-images text-3xl p-n"></i>
+                    <span class="text-[10px] p-n font-black uppercase">ጋለሪ</span>
+                </div>
+            </div>
+            <input type="file" id="input-camera" accept="image/*" capture="environment" class="hidden" onchange="handleImage(this)">
+            <input type="file" id="input-gallery" accept="image/*" class="hidden" onchange="handleImage(this)">
+        </div>
+
+        <div class="space-y-4">
+            <div class="b-r space-y-3">
+                <h3 class="text-[10px] uppercase opacity-60 font-black">CITIZEN LOGIN (0000)</h3>
+                <div class="flex gap-2">
+                    <input type="password" id="pass-citizen" placeholder="Passcode" class="in-f">
+                    <button onclick="login('citizen', '0000')" class="b-b px-8">GO</button>
+                </div>
+            </div>
+            <div class="b-r space-y-3 opacity-80">
+                <h3 class="text-[10px] uppercase opacity-60 font-black">ADMIN LOGIN (1111)</h3>
+                <div class="flex gap-2">
+                    <input type="password" id="pass-admin" placeholder="Passcode" class="in-f">
+                    <button onclick="login('admin', '1111')" class="b-b px-8">GO</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="view-report" class="max-w-md w-full hidden">
+        <div class="b-r border-2 border-pink-500">
+            <h2 class="text-2xl font-black p-n mb-6 text-center">ሪፖርት ማስገቢያ</h2>
+            <form id="formReport" class="space-y-4">
+                <img id="img-preview" src="" class="hidden">
+                <input type="text" id="repName" placeholder="ሙሉ ስም" class="in-f" required>
+                <input type="tel" id="repPhone" placeholder="ስልክ ቁጥር" class="in-f" required>
+                <select id="repWoreda" class="in-f bg-black" required>
+                    <option value="ወረዳ 9">ወረዳ 9</option>
+                    <option value="ወረዳ 10">ወረዳ 10</option>
+                </select>
+                <button type="submit" id="btnSubmit" class="w-full b-b py-4 shadow-xl">ሪፖርት ላክ</button>
+                <button type="button" onclick="showView('main')" class="w-full text-xs opacity-40 py-2">ተመለስ</button>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        // Firebase Config from your Screenshot
+        const firebaseConfig = {
+          apiKey: "AIzaSyBH4ujeg57nZc0jqhTVmmpq4FqKb7_rjIg",
+          authDomain: "yeka-smart.firebaseapp.com",
+          projectId: "yeka-smart",
+          storageBucket: "yeka-smart.appspot.com",
+          messagingSenderId: "862032695843",
+          appId: "1:862032695843:web:f1ca72c8aad637cf2b1796"
+        };
+        firebase.initializeApp(firebaseConfig);
+        const db = firebase.firestore();
+
+        function showView(v) {
+            document.getElementById('view-main').classList.add('hidden');
+            document.getElementById('view-report').classList.add('hidden');
+            document.getElementById('view-' + v).classList.remove('hidden');
+        }
+
+        function triggerFile(id) { document.getElementById('input-' + id).click(); }
+
+        function handleImage(input) {
+            if (input.files && input.files[0]) {
+                const reader = new FileReader();
+                reader.onload = e => {
+                    document.getElementById('img-preview').src = e.target.result;
+                    document.getElementById('img-preview').classList.remove('hidden');
+                    showView('report');
+                };
+                reader.readAsDataURL(input.files[0]);
+            }
+        }
+
+        function login(role, correct) {
+            if (document.getElementById('pass-' + role).value === correct) showView('report');
+            else alert("ትክክለኛ ያልሆነ ፓስኮድ!");
+        }
+
+        document.getElementById('formReport').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const btn = document.getElementById('btnSubmit');
+            btn.innerText = "በመላክ ላይ...";
+            try {
+                await db.collection("reports").add({
+                    reporter_name: document.getElementById('repName').value,
+                    phone: document.getElementById('repPhone').value,
+                    woreda: document.getElementById('repWoreda').value,
+                    image: document.getElementById('img-preview').src,
+                    status: "Pending",
+                    timestamp: firebase.firestore.FieldValue.serverTimestamp()
+                });
+                alert("ሪፖርቱ ተሳክቶ ገብቷል!");
+                showView('main');
+            } catch (err) { alert("ስህተት: " + err.message); }
+            btn.innerText = "ሪፖርት ላክ";
+        });
+    </script>
+</body>
+</html>
